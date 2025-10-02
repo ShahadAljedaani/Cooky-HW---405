@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Reading Cookies Example</title>
+</head>
+<body>
+  <h2>Reading Username Cookie 🍪</h2>
+  <p id="cookieOutput">Username will appear here...</p>
+
+  <script>
+  // Set cookie with expiration (so browser really stores it)
+  document.cookie = "username=Shahad Aljedaani; expires=Fri, 31 Dec 2025 23:59:59 GMT; path=/";
+
+  let myCookies = document.cookie.split(";");
+  let username = "";
+  for (let i = 0; i < myCookies.length; i++) {
+    let cookiePair = myCookies[i].split("=");
+    let key = cookiePair[0].trim();
+    if (key === "username") {
+      username = cookiePair[1];
+      break;
+    }
+  }
+
+  document.getElementById("cookieOutput").innerText = "Username: " + username;
+</script>
+
+</body>
+</html>
